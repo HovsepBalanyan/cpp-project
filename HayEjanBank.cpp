@@ -16,7 +16,7 @@ public:
 		owner = name;
 		password = code;
 		balance = 0;
-		history.push_back("Hashiv@ steghtsvel e");
+		history.push_back("Հաշիվը ստեղծվել է");
 	}
 	int getNumber() const
 	{
@@ -42,42 +42,42 @@ public:
 	{
 		if (amount <= 0)
 		{
-			cout << "Gumar@ petq e lini drakan!\n";
+			cout << "Գումարը պետք է լինի դրական!\n";
 			return;
 		}
 
 		if (balance > numeric_limits<long long>::max() - amount)
 		{
-			cout << "Gumar@ shat mec e!\n";
+			cout << "Գումարը շատ մեծ է!\n";
 			return;
 		}
 
 		balance += amount;
-		history.push_back("Hamալrum: +" + to_string(amount) + " AMD");
+		history.push_back("Համալրում: +" + to_string(amount) + " AMD");
 
-		cout << "Hashiv@ hamalrvec: " << amount << " AMD\n";
-		cout << "Nor mnacord: " << balance << " AMD\n";
+		cout << "Հաշիվը համալրվեց: " << amount << " AMD\n";
+		cout << "Նոր մնացորդ: " << balance << " AMD\n";
 	}
 
 	bool withdraw(long long amount)
 	{
 		if (amount <= 0)
 		{
-			cout << "Gumar@ petq e lini drakan!\n";
+			cout << "Գումարը պետք է լինի դրական!\n";
 			return false;
 		}
 
 		if (amount > balance)
 		{
-			cout << "Bavakan gumar chka!\n";
+			cout << "Բավական գումար չկա!\n";
 			return false;
 		}
 
 		balance -= amount;
-		history.push_back("Elqagrum: -" + to_string(amount) + " AMD");
+		history.push_back("Ելքագրում: -" + to_string(amount) + " AMD");
 
-		cout << "Gumar@ elqagrvec: " << amount << " AMD\n";
-		cout << "Nor mnacord: " << balance << " AMD\n";
+		cout << "Գումարը ելքագրվեց: " << amount << " AMD\n";
+		cout << "Նոր մնացորդ: " << balance << " AMD\n";
 
 		return true;
 	}
@@ -86,13 +86,13 @@ public:
 	{
 		if (amount <= 0 || amount > balance)
 		{
-			cout << "Anvավեր gumar kam anբավարար mnacord!\n";
+			cout << "Անվավեր գումար կամ անբավարար մնացորդ!\n";
 			return false;
 		}
 
 		balance -= amount;
 		history.push_back(
-		    "Poxancum depi hashiv #" +
+		    "Փոխանցում դեպի հաշիվ #" +
 		    to_string(receiver) + ": -" + to_string(amount) + " AMD"
 		);
 
@@ -103,14 +103,14 @@ public:
 	{
 		balance += amount;
 		history.push_back(
-		    "Poxancum hashiv #" +
+		    "Փոխանցում հաշիվ #" +
 		    to_string(sender) + "-ic: +" + to_string(amount) + " AMD"
 		);
 	}
 
 	void showHistory() const
 	{
-		cout << "\n--- Gorcarqneri patmutyun ---\n";
+		cout << "\n--- Գործարքների պատմություն ---\n";
 
 		for (const string& item : history)
 		{
@@ -139,12 +139,12 @@ private:
 
 		while (true)
 		{
-			cout << "Mutqagreq gumar (AMD): ";
+			cout << "Մուտքագրեք գումար (AMD): ";
 
 			if (cin >> amount && amount > 0)
 				return amount;
 
-			cout << "Mutqagreq drakan amboxj tiv!\n";
+			cout << "Մուտքագրեք դրական ամբողջ թիվ!\n";
 			cin.clear();
 			cin.ignore(numeric_limits<streamsize>::max(), '\n');
 		}
@@ -156,49 +156,49 @@ private:
 
 		cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-		cout << "Hashvi sepakanateri anun: ";
+		cout << "Հաշվի սեփականատիրոջ անուն: ";
 		getline(cin, name);
 
 		if (name.empty())
 		{
-			cout << "Anun@ chi karogh datark linel!\n";
+			cout << "Անունը չի կարող դատարկ լինել!\n";
 			return;
 		}
 
-		cout << "Steghtseq 4-8 nishov kod: ";
+		cout << "Ստեղծեք 4-8 նիշով կոդ: ";
 		getline(cin, code);
 
 		if (code.length() < 4 || code.length() > 8)
 		{
-			cout << "Kod@ petq e lini 4-8 nish!\n";
+			cout << "Կոդը պետք է լինի 4-8 նիշ!\n";
 			return;
 		}
 
 		accounts.emplace_back(nextNumber, name, code);
 
-		cout << "\nHashiv@ steghtsvel e hajoghutyamb!\n";
-		cout << "Hashvi hamar: " << nextNumber << '\n';
-		cout << "Sepakanater: " << name << '\n';
-		cout << "Skzbnakan mnacord: 0 AMD\n";
+		cout << "\nՀաշիվը հաջողությամբ ստեղծվել է!\n";
+		cout << "Հաշվի համար: " << nextNumber << '\n';
+		cout << "Սեփականատեր: " << name << '\n';
+		cout << "Սկզբնական մնացորդ: 0 AMD\n";
 
 		nextNumber++;
 	}
 
 	void showAccounts() const
 	{
-		cout << "\n--- Bolor hashivner@ ---\n";
+		cout << "\n--- Բոլոր հաշիվները ---\n";
 
 		if (accounts.empty())
 		{
-			cout << "Hashivner der chkan.\n";
+			cout << "Հաշիվներ դեռ չկան.\n";
 			return;
 		}
 
 		for (const BankAccount& account : accounts)
 		{
-			cout << "Hamar: " << account.getNumber()
-			     << " | Anun: " << account.getOwner()
-			     << " | Mnacord: " << account.getBalance()
+			cout << "Համար: " << account.getNumber()
+			     << " | Անուն: " << account.getOwner()
+			     << " | Մնացորդ: " << account.getBalance()
 			     << " AMD\n";
 		}
 	}
@@ -208,20 +208,20 @@ private:
 		int receiverNumber;
 
 
-		cout << "Stacoghi hashvi hamar: ";
+		cout << "Ստացողի հաշվի համար: ";
 		cin >> receiverNumber;
 
 		int receiverIndex = findAccount(receiverNumber);
 
 		if (receiverIndex == -1)
 		{
-			cout << "Ayd hashiv@ gumyutyan mej chka!\n";
+			cout << "Հաշիվը գոյություն չունի!\n";
 			return;
 		}
 
 		if (receiverIndex == senderIndex)
 		{
-			cout << "Ches karogh poxancel gumar nuyn hashvin!\n";
+			cout << "Նույն հաշվին գումար փոխանցելը արգելվում է!\n";
 			return;
 		}
 
@@ -229,14 +229,14 @@ private:
 
 		if (amount > accounts[senderIndex].getBalance())
 		{
-			cout << "Bavakan gumar chka!\n";
+			cout << "Բավական գումար չկա!\n";
 			return;
 		}
 
 		if (accounts[receiverIndex].getBalance() >
 		        numeric_limits<long long>::max() - amount)
 		{
-			cout << "Stacoghi hashvi gumarayin sahman@ kancni!\n";
+			cout << "Գումարը հատում է ստացողի հաշվի գուարային սահմանը!\n";
 			return;
 		}
 
@@ -248,7 +248,7 @@ private:
 			accounts[receiverIndex].transferIn(
 			    amount, senderNumber);
 
-			cout << "Poxancum@ hajoghutyamb katarvec!\n";
+			cout << "Փոխանումը հաջողությամբ կատարվեց!\n";
 		}
 	}
 
@@ -258,32 +258,32 @@ private:
 
 		while (true)
 		{
-			cout << "\n===== HASHVI KARAՎARUM =====\n";
-			cout << "Hashvi hamar: "
+			cout << "\n===== Հաշվի կառավարում =====\n";
+			cout << "Հաշվի համար: "
 			     << accounts[index].getNumber() << '\n';
-			cout << "Sepakanater: "
+			cout << "Սեփականատեր: "
 			     << accounts[index].getOwner() << '\n';
-			cout << "1. Tesnel mnacord@\n";
-			cout << "2. Hamalrel hashiv@\n";
-			cout << "3. Elqagrel gumar\n";
-			cout << "4. Poxancel gumar\n";
-			cout << "5. Gorcarqneri patmutyun\n";
-			cout << "0. Durs gal hashvic\n";
-			cout << "Ynտրեք: ";
+			cout << "1. Տեսնել մնացորդը\n";
+			cout << "2. Համալրել հաշիվը\n";
+			cout << "3. Ելքագրել գումար\n";
+			cout << "4. Փոխանցել գումար\n";
+			cout << "5. Գործարքների պատմություն\n";
+			cout << "0. Դուրս գալ հաշվից\n";
+			cout << "Ընտրեք: ";
 
 			if (!(cin >> choice))
 			{
 				cin.clear();
 				cin.ignore(
 				    numeric_limits<streamsize>::max(), '\n');
-				cout << "Sxal mutq!\n";
+				cout << "Սխալ մուտք!\n";
 				continue;
 			}
 
 			switch (choice)
 			{
 			case 1:
-				cout << "Mnacord: "
+				cout << "Մնացորդ: "
 				     << accounts[index].getBalance()
 				     << " AMD\n";
 				break;
@@ -308,7 +308,7 @@ private:
 				return;
 
 			default:
-				cout << "Goyutyun chunecogh gorcoxutyun!\n";
+				cout << "Գոյություն չունեցող գործողություն!\n";
 			}
 		}
 	}
@@ -318,27 +318,27 @@ private:
 		int number;
 		string code;
 
-		cout << "Hashvi hamar: ";
+		cout << "Հաշվի համար: ";
 		cin >> number;
 
 		int index = findAccount(number);
 
 		if (index == -1)
 		{
-			cout << "Hashiv@ chi gtnvel!\n";
+			cout << "Հաշիվը չի գտնվել!\n";
 			return;
 		}
 
-		cout << "Mutqagreq kod@: ";
+		cout << "Մուտքագրեք կոդը: ";
 		cin >> code;
 
 		if (!accounts[index].checkPassword(code))
 		{
-			cout << "Sxal kod!\n";
+			cout << "Սխալ կոդ!\n";
 			return;
 		}
 
-		cout << "Mutq@ hajogh e!\n";
+		cout << "Մուտքը հաջողվեց!\n";
 		accountMenu(index);
 	}
 public:
@@ -348,20 +348,20 @@ public:
 		{
 			cout << "\n";
 			cout << "================================\n";
-			cout << "       MY C++ BANK SYSTEM\n";
+			cout << "       BANK SYSTEM\n";
 			cout << "================================\n";
-			cout << "1. Steghtsel nor hashiv\n";
-			cout << "2. Mutq gorcel hashiv\n";
-			cout << "3. Tesnel bolor hashivner@\n";
-			cout << "0. Avartel cragir@\n";
-			cout << "Ynտրեք: ";
+			cout << "1. Ստեղծել նոր հաշիվ\n";
+			cout << "2. Մուտք գործել հաշիվ\n";
+			cout << "3. Տեսնել բոլոր հաշիվները\n";
+			cout << "0. Ավարտել ծրագիրը\n";
+			cout << "Ընտրեք: ";
 
 			if (!(cin >> choice))
 			{
 				cin.clear();
 				cin.ignore(
 				    numeric_limits<streamsize>::max(), '\n');
-				cout << "Sxal mutq!\n";
+				cout << "Սխալ մուտք!\n";
 				continue;
 			}
 
@@ -380,11 +380,11 @@ public:
 				break;
 
 			case 0:
-				cout << "Hajoxutyun!\n";
+				cout << "Հաջողություն!\n";
 				return;
 
 			default:
-				cout << "Sxal gorcoxutyun!\n";
+				cout << "Սխալ գործողություն!\n";
 			}
 		}
 	}
